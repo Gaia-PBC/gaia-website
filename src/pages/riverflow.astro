@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config';
+
+const description =
+  'Riverflow is a research platform for orchestrating large numbers of agents while keeping experiments reproducible and reviewable.';
+
+const constraints = [
+  {
+    title: 'Many moving parts',
+    copy: 'Large numbers of agents and long-running threads make a run hard to repeat.',
+  },
+  {
+    title: 'History matters',
+    copy: 'A run is only reviewable if each thread keeps a durable record of what happened.',
+  },
+  {
+    title: 'Behaviour must be checkable',
+    copy: 'Decisions about how the system behaves need to be written down against code and tests.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Define the flow',
+    copy: 'A flowchart defines the orchestration graph an experiment follows.',
+  },
+  {
+    title: 'Run the threads',
+    copy: 'Agents work through the graph, each thread recording a durable log.',
+  },
+  {
+    title: 'Review and iterate',
+    copy: 'A read model folds the logs into views an operator can inspect and compare.',
+  },
+];
+
+const statusRows = [
+  {
+    area: 'Flowchart engine',
+    now: 'Threads, lifecycle, and one durable log per thread.',
+    next: 'Demo in progress',
+  },
+  {
+    area: 'Agent runtime',
+    now: 'A native agent loop over a Chat Completions endpoint.',
+    next: 'Demo in progress',
+  },
+  {
+    area: 'Console',
+    now: 'A React UI over a typed stream-event contract.',
+    next: 'Public walkthrough when the demo is ready',
+  },
+  {
+    area: 'Sandbox',
+    now: 'Tools in a rootless Podman container, or on one SSH host.',
+    next: 'Airgapped lab environment',
+  },
+  {
+    area: 'Charter',
+    now: 'Decisions anchored to code and tests, checked by a gate.',
+    next: 'Sanitized public excerpt',
+  },
+];
+---
+
+<BaseLayout title="Riverflow" description={description}>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container hero-copy">
+        <p class="eyebrow">Platform</p>
+        <h1>Research infrastructure for many-agent experiments.</h1>
+        <p class="hero-deck">
+          Riverflow is a research platform for orchestrating large numbers of agents while keeping
+          experiments reproducible and reviewable. It is in active development.
+        </p>
+        <p class="status-line">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Demo in progress. No release yet.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01 / Demo</span>
+          <h2 id="demo-heading">What you can see today.</h2>
+        </div>
+        <div class="status-panel">
+          <div class="stack">
+            <span class="status-pill">Demo in progress</span>
+            <h3>The first public recording is not ready yet.</h3>
+            <p>
+              When it is ready, a 60–90 second recording and two screenshots will replace this
+              notice. They will show a flowchart driving agent threads and the operator view built
+              from their logs—nothing that does not exist.
+            </p>
+          </div>
+          <div class="status-panel-aside">
+            <span class="meta-label">Following progress</span>
+            <p>
+              Updates are dated on the <a href="/about">about page</a>. For a direct note when the
+              demo is ready, <a href={`mailto:${site.email}`}>email the founder</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="context-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">02 / Context</span>
+          <h2 id="context-heading">Why many-agent experiments are hard.</h2>
+        </div>
+        <div class="stack">
+          <p class="lede">
+            Running a few agents is easy to watch by hand. Running many of them, across long-lived
+            threads, turns each experiment into a record that has to stay reproducible and legible
+            after the fact.
+          </p>
+          <ul class="check-list single-column">
+            {
+              constraints.map((item) => (
+                <li>
+                  <strong>{item.title}.</strong> {item.copy}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="model-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03 / Working model</span>
+          <h2 id="model-heading">What the platform does, in sequence.</h2>
+        </div>
+        <div class="steps">
+          {
+            steps.map((step, index) => (
+              <article class="step">
+                <span class="step-num">Step {String(index + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">04 / Status</span>
+          <h2 id="status-heading">What exists today and what does not.</h2>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Now</th>
+                <th scope="col">Next</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                statusRows.map((row) => (
+                  <tr>
+                    <td>{row.area}</td>
+                    <td>{row.now}</td>
+                    <td>{row.next}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="review-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">05 / Review</span>
+          <h2 id="review-heading">What a reader can inspect.</h2>
+        </div>
+        <div class="card stack">
+          <p class="card-copy">
+            Riverflow is developed against a charter: decisions about how it behaves are written down,
+            each anchored to the code that realizes it and the tests that verify it, and checked by a
+            gate on every change. A sanitized public excerpt will be published when the demo is
+            ready.
+          </p>
+          <ul class="check-list single-column">
+            <li>Decisions recorded with a status, a reason, and scenarios a test can verify.</li>
+            <li>Coverage reported per decision—a sensor, not a claim that the code is right.</li>
+          </ul>
+          <a class="text-link" href="/about">What we publish →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">06 / Next</span>
+          <h2 id="next-heading">The next milestone.</h2>
+        </div>
+        <div class="stack">
+          <p class="lede">
+            The next step is an airgapped local-LLM lab for Riverflow, so experiments run on sensitive
+            data without cloud dependence and energy use can be measured directly.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/brief">Read the lab brief</a>
+            <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email the founder</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

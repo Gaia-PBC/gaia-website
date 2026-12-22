@@ -1,0 +1,45 @@
+---
+import { site } from '../config';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <span class="footer-label">Company</span>
+        <p class="footer-legal">{site.legalName}</p>
+        <p>{site.description}</p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">Pages</span>
+        <ul class="footer-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/riverflow">Riverflow</a></li>
+          <li><a href="/brief">Lab brief</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">Contact</span>
+        <ul class="footer-list">
+          <li>{site.founder}, {site.founderTitle}</li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.github} rel="noopener">GitHub</a></li>
+          {site.founderLinkedin && <li><a href={site.founderLinkedin} rel="noopener">Founder LinkedIn</a></li>}
+          {site.companyLinkedin && <li><a href={site.companyLinkedin} rel="noopener">Company LinkedIn</a></li>}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">Status</span>
+        <p>{site.stage}</p>
+        <p class="footer-meta">Last updated: {site.updatedDisplay}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {site.legalName}</span>
+      <span>Public benefit corporation</span>
+    </div>
+  </div>
+</footer>

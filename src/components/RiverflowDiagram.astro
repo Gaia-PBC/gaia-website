@@ -1,0 +1,38 @@
+<figure class="figure-card">
+  <div class="figure-head">
+    <span>Figure 01</span>
+    <span>Riverflow · working model</span>
+  </div>
+  <div class="figure-canvas">
+    <svg class="flow-diagram" viewBox="0 0 360 300" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
+      <title id="flow-diagram-title">Riverflow working model</title>
+      <desc id="flow-diagram-desc">
+        An orchestration flowchart drives agent threads. Each thread keeps a durable log. The read model
+        folds those logs into the view an operator reviews.
+      </desc>
+
+      <rect class="flow-box flow-box-accent" x="70" y="18" width="220" height="54" rx="3" />
+      <text class="flow-title" x="180" y="42" text-anchor="middle">Flowchart</text>
+      <text class="flow-sub" x="180" y="59" text-anchor="middle">orchestration graph</text>
+
+      <path class="flow-line" d="M180 72 V104" />
+      <path class="flow-line" d="M174 98 L180 104 L186 98" />
+
+      <rect class="flow-box" x="70" y="110" width="220" height="54" rx="3" />
+      <text class="flow-title" x="180" y="134" text-anchor="middle">Agent threads</text>
+      <text class="flow-sub" x="180" y="151" text-anchor="middle">one durable log per thread</text>
+
+      <path class="flow-line" d="M180 164 V196" />
+      <path class="flow-line" d="M174 190 L180 196 L186 190" />
+
+      <rect class="flow-box" x="70" y="202" width="220" height="54" rx="3" />
+      <text class="flow-title" x="180" y="226" text-anchor="middle">Read model</text>
+      <text class="flow-sub" x="180" y="243" text-anchor="middle">operator console view</text>
+
+      <text class="flow-foot" x="180" y="285" text-anchor="middle">runs stay reproducible and reviewable</text>
+    </svg>
+  </div>
+  <figcaption class="figure-caption">
+    Riverflow runs an orchestration flowchart across agent threads and folds each durable log into an operator view.
+  </figcaption>
+</figure>

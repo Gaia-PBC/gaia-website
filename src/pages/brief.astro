@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config';
+
+const description =
+  'A one-page brief for funders, grants, and equipment partners: an airgapped local-LLM lab for energy-efficient cyberdefense research at Gaia PBC.';
+
+const focus = [
+  'Energy efficiency — measure and reduce energy per task.',
+  'Continual learning — adapt without retraining from zero.',
+  'Few-shot learning — learn from small, sensitive datasets.',
+  'Interpretability and reliability — decisions an operator can audit.',
+];
+
+const supportRows = [
+  {
+    category: 'GPU and workstation compute',
+    covers: 'Local compute sufficient for large open-weight models.',
+  },
+  {
+    category: 'Storage',
+    covers: 'Models, datasets, and run logs.',
+  },
+  {
+    category: 'Isolation',
+    covers: 'An isolated network and controlled transfer procedure.',
+  },
+  {
+    category: 'Power and cooling',
+    covers: 'Power monitoring, UPS, and cooling.',
+  },
+  {
+    category: 'Measurement',
+    covers: 'Instrumentation for energy-per-task research.',
+  },
+];
+---
+
+<BaseLayout title="Lab brief" description={description}>
+  <SiteHeader />
+  <main id="main">
+    <div class="container print-bar no-print">
+      <span class="mono">Printable one-page brief</span>
+      <div class="actions">
+        <a class="btn btn-secondary" href="/brief.pdf">Download PDF</a>
+        <button class="btn btn-secondary" type="button" data-print>Print</button>
+      </div>
+    </div>
+
+    <article class="brief-sheet">
+      <header class="brief-top">
+        <a class="brand" href="/" aria-label={`${site.legalName} — home`}>
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span class="brand-word">Gaia PBC</span>
+        </a>
+        <span class="brief-doc-label">Lab brief · {site.updated}</span>
+      </header>
+
+      <section class="brief-title-block">
+        <p class="brief-kicker">For funders, grants, and equipment partners</p>
+        <h1>An airgapped local-LLM lab for cyberdefense research.</h1>
+        <p class="brief-standfirst">
+          We are seeking support for an isolated local-LLM research environment—not a general round—so
+          sensitive cyberdefense data stays in place while experiments stay reproducible and
+          measurable.
+        </p>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">01</span>Why this lab</h2>
+        <div class="stack">
+          <p>
+            Sensitive cyberdefense data should not be sent to cloud APIs. We want large open-weight
+            models running locally in an isolated environment, with every run logged and every
+            experiment reproducible. This also lets us measure energy use directly instead of
+            guessing.
+          </p>
+          <p class="small-note">
+            Current status: pre-demo, self-funded, Riverflow demo in progress. No results are being
+            claimed yet.
+          </p>
+        </div>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">02</span>Research focus</h2>
+        <ul class="check-list">
+          {focus.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">03</span>What support enables</h2>
+        <div class="stack">
+          <p>
+            Compute, storage, isolation, and measurement for local large models. Each category helps
+            us run experiments without cloud dependence and report energy per task alongside results.
+          </p>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">What it covers</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  supportRows.map((row) => (
+                    <tr>
+                      <td>{row.category}</td>
+                      <td>{row.covers}</td>
+                      <td>In scope</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">
+            Costing note: we will publish a range once two or three current quotes are in hand. A
+            costed equipment plan is available on request.
+          </p>
+        </div>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">04</span>What we will report</h2>
+        <p>
+          Methods, benchmarks, energy measurements, negative results, limitations, funding and compute
+          sources, and progress against milestones.
+        </p>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">05</span>Current stage</h2>
+        <p>
+          Pre-demo, self-funded, Riverflow demo in progress. No results are being claimed yet.
+        </p>
+      </section>
+
+      <section class="brief-section">
+        <h2><span class="section-num">06</span>Contact</h2>
+        <div class="stack">
+          <div class="brief-meta-grid">
+            <div class="brief-meta-box">
+              <span class="meta-label">Founder</span>
+              <p>{site.founder}, {site.founderTitle}</p>
+              <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            </div>
+            <div class="brief-meta-box">
+              <span class="meta-label">Next step</span>
+              <p>
+                <a href={`mailto:${site.email}?subject=Costed%20equipment%20plan`}>
+                  Request the costed equipment plan
+                </a>
+              </p>
+              <p>{site.website.replace('https://', '')}</p>
+            </div>
+          </div>
+          <p class="small-note">
+            This brief describes a research lab and seeks funding, grants, and equipment partners. It
+            is not an offer to sell securities.
+          </p>
+        </div>
+      </section>
+
+      <footer class="brief-foot">
+        <span>{site.legalName}</span>
+        <span>{site.website.replace('https://', '')} · {site.updated}</span>
+      </footer>
+    </article>
+  </main>
+  <SiteFooter />
+
+  <script>
+    document.querySelectorAll('[data-print]').forEach((button) => {
+      button.addEventListener('click', () => window.print());
+    });
+  </script>
+</BaseLayout>

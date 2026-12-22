@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import RiverflowDiagram from '../components/RiverflowDiagram.astro';
+import { site } from '../config';
+
+const traits = [
+  {
+    title: 'Energy efficiency',
+    copy: 'Measure and reduce energy per task.',
+  },
+  {
+    title: 'Continual learning',
+    copy: 'Adapt without retraining from zero.',
+  },
+  {
+    title: 'Few-shot learning',
+    copy: 'Learn from small, sensitive datasets.',
+  },
+  {
+    title: 'Interpretability and reliability',
+    copy: 'Decisions an operator can audit.',
+  },
+];
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Research company · Public benefit corporation</p>
+          <h1 class="hero-title">Energy-efficient AI for cyberdefense.</h1>
+          <p class="hero-deck">
+            Gaia Advanced Intelligence Alliance, PBC is a research company building AI that learns
+            continually, needs little data, explains its decisions, and stays reliable—while using as
+            little energy as possible.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href={`mailto:${site.email}`}>Email the founder</a>
+            <a class="btn btn-secondary" href="/brief">Read the lab brief</a>
+          </div>
+          <p class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Current stage: pre-demo, self-funded. Riverflow demo in progress.</span>
+          </p>
+        </div>
+
+        <aside class="record-note" aria-label="Current record">
+          <span class="record-note-label">Current record</span>
+          <dl class="meta-list">
+            <div>
+              <dt>Stage</dt>
+              <dd>Pre-demo</dd>
+            </div>
+            <div>
+              <dt>Funding</dt>
+              <dd>Self-funded</dd>
+            </div>
+            <div>
+              <dt>Next</dt>
+              <dd>Airgapped local-LLM lab</dd>
+            </div>
+            <div>
+              <dt>Updated</dt>
+              <dd>{site.updatedDisplay}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tracks-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01 / Research tracks</span>
+          <h2 id="tracks-heading">Four traits guide the work.</h2>
+        </div>
+        <div class="ledger">
+          {
+            traits.map((trait, index) => (
+              <div class="ledger-row">
+                <span class="ledger-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3 class="ledger-title">{trait.title}</h3>
+                <p class="ledger-copy">{trait.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="platform-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02 / Platform</span>
+          <h2 id="platform-heading">We are building Riverflow.</h2>
+        </div>
+        <div class="two-col">
+          <div class="stack">
+            <p class="lede">
+              We are building <strong>Riverflow</strong>, a research platform for orchestrating large
+              numbers of agents while keeping experiments reproducible and reviewable. It is in active
+              development.
+            </p>
+            <dl class="dl">
+              <div>
+                <dt>Object</dt>
+                <dd>Riverflow — research infrastructure for many-agent experiments.</dd>
+              </div>
+              <div>
+                <dt>Question</dt>
+                <dd>How do many-agent experiments stay reproducible and reviewable?</dd>
+              </div>
+              <div>
+                <dt>Stage</dt>
+                <dd>Active development; demo in progress.</dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>An airgapped local-LLM lab and the first public demo.</dd>
+              </div>
+            </dl>
+            <a class="text-link" href="/riverflow">What Riverflow is →</a>
+          </div>
+          <RiverflowDiagram />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="requirement-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">03 / Current requirement</span>
+          <h2 id="requirement-heading">An airgapped local-LLM lab.</h2>
+          <a class="text-link" href="/brief">Read the lab brief →</a>
+        </div>
+        <div class="requirement">
+          <p>
+            Sensitive cyberdefense data should not be sent to cloud APIs. We are seeking aligned
+            funders, grants, and equipment partners for an isolated local-LLM research environment—not
+            a general round.
+          </p>
+          <p class="small-note">A costed equipment plan is available on request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="record-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">04 / Record</span>
+          <h2 id="record-heading">What is real today.</h2>
+        </div>
+        <div class="card stack">
+          <p class="card-copy">
+            We publish what we are doing and what we are not: our current stage, methods, limitations,
+            and funding and compute sources once they exist. We do not claim results we have not
+            measured.
+          </p>
+          <div class="meta-row">
+            <span class="meta-label">Last updated</span>
+            <span class="mono-note">{site.updatedDisplay}</span>
+          </div>
+          <a class="text-link" href="/about">Read about our commitments →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

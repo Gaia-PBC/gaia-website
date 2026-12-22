@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config';
+
+const description =
+  'Gaia Advanced Intelligence Alliance, PBC is a public benefit corporation researching energy-efficient AI for cyberdefense.';
+
+const commitments = [
+  {
+    title: 'Environmental sustainability',
+    copy: 'Reduce the energy and material cost of AI systems, and measure energy per task rather than estimating it.',
+  },
+  {
+    title: 'Pro-social outcomes',
+    copy: 'Direct the work toward defensive, reliability-first uses, and publish methods and limitations alongside results.',
+  },
+  {
+    title: 'Economic transition support',
+    copy: 'Consider the effects of AI-driven job displacement and support transitions for affected workers.',
+  },
+];
+
+const published = [
+  'Current stage and funding status',
+  'Methods and benchmarks',
+  'Energy measurements',
+  'Negative results',
+  'Limitations',
+  'Funding and compute sources',
+];
+
+const updates = [
+  {
+    date: '2026-12-22',
+    text: 'Public website prepared: home, lab brief, Riverflow overview, and about.',
+  },
+  {
+    date: '2026-12-20',
+    text: 'Networking materials proposal drafted, including the event site plan and the airgapped local-LLM lab ask.',
+  },
+];
+---
+
+<BaseLayout title="About" description={description}>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container hero-copy">
+        <p class="eyebrow">About</p>
+        <h1>A public benefit corporation for energy-efficient AI.</h1>
+        <p class="hero-deck">
+          Gaia Advanced Intelligence Alliance, PBC is a pre-demo, self-funded research company building
+          AI that learns continually, needs little data, explains its decisions, stays reliable, and
+          uses as little energy as possible.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="founder-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">01 / Founder</span>
+          <h2 id="founder-heading">Who is behind this.</h2>
+        </div>
+        <div class="founder-panel">
+          <div class="founder-monogram" aria-hidden="true">L</div>
+          <div class="stack">
+            <div>
+              <h3>{site.founder}</h3>
+              <p class="founder-role">{site.founderTitle}</p>
+            </div>
+            <p>
+              Leo founded Gaia Advanced Intelligence Alliance, PBC to research energy-efficient AI for
+              cyberdefense and is building Riverflow, the company's research platform for many-agent
+              experiments.
+            </p>
+            <div class="actions">
+              <a class="btn btn-secondary" href={`mailto:${site.email}`}>{site.email}</a>
+              <a class="btn btn-secondary" href={site.github} rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="benefit-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02 / Public benefit</span>
+          <h2 id="benefit-heading">What the PBC form commits us to consider.</h2>
+          <p class="section-intro">
+            As a public benefit corporation, the company is chartered to pursue its public benefit
+            purpose alongside value for shareholders. Three commitments shape the work:
+          </p>
+        </div>
+        <div class="commitment-grid">
+          {
+            commitments.map((item, index) => (
+              <article class="commitment">
+                <span class="trait-num">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="small-note legal-note">
+          PBC is a legal form, not a certification. Gaia Advanced Intelligence Alliance, PBC is not a
+          Certified B Corporation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="transparency-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">03 / Transparency</span>
+          <h2 id="transparency-heading">What we publish, and how to ask.</h2>
+        </div>
+        <div class="stack-lg">
+          <p class="lede">
+            We publish what we are doing and what we are not: our current stage, methods, limitations,
+            and funding and compute sources once they exist. We do not claim results we have not
+            measured.
+          </p>
+          <ul class="publish-list">
+            {published.map((item) => <li><span class="feature-dot" aria-hidden="true"></span>{item}</li>)}
+          </ul>
+          <p class="small-note">
+            Have a correction or a question? <a href={`mailto:${site.email}`}>Email the founder</a>.
+            Last updated: {site.updatedDisplay}.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="updates-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">04 / Updates</span>
+          <h2 id="updates-heading">Dated progress, newest first.</h2>
+        </div>
+        <div class="updates">
+          {
+            updates.map((update) => (
+              <div class="update-row">
+                <time class="mono-note" datetime={update.date}>{update.date}</time>
+                <p>{update.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">05 / Contact</span>
+          <h2 id="contact-heading">How to reach the company.</h2>
+        </div>
+        <div class="card stack">
+          <p class="card-copy">
+            For research conversations, lab support, or corrections, email the founder directly.
+          </p>
+          <dl class="meta-list meta-list-flush">
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href={site.github} rel="noopener">github.com/Gaia-PBC</a></dd>
+            </div>
+            <div>
+              <dt>Legal name</dt>
+              <dd>{site.legalName}</dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary" href={`mailto:${site.email}`}>Email the founder</a>
+            <a class="btn btn-secondary" href="/brief">Read the lab brief</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

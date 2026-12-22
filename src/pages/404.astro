@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Page not found">
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container hero-copy">
+        <p class="eyebrow">404</p>
+        <h1>That page is not here.</h1>
+        <p class="hero-deck">
+          The page you were looking for does not exist, or it has moved. Everything public is linked
+          from the home page.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Go home</a>
+          <a class="btn btn-secondary" href="/brief">Read the lab brief</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
