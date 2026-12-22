@@ -305,7 +305,7 @@ strong {
 
 .hero-media {
   position: absolute;
-  inset: -38% 0;
+  inset: -50% 0 -26%;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -316,7 +316,7 @@ strong {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 68% 42%;
+  object-position: 50% 42%;
   transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--parallax-scale, 1.07));
   will-change: transform;
 }
@@ -1440,8 +1440,12 @@ td:last-child {
     );
   }
 
+  .hero-media {
+    inset: -68% 0 -8%;
+  }
+
   .hero-earth-img {
-    object-position: 64% 42%;
+    object-position: 50% 50%;
   }
 
   .record-note {
