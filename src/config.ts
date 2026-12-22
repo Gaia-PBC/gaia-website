@@ -7,6 +7,8 @@ export const site = {
   email: 'leo@gaiapbc.com',
   founder: 'Leo',
   founderTitle: 'Founder',
+  cofounder: 'Vishnu',
+  cofounderTitle: 'Technical co-founder',
   github: 'https://github.com/Gaia-PBC',
   // Add the real profile URLs when they exist; the footer renders them only when set.
   founderLinkedin: null as string | null,

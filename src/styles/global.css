@@ -1401,6 +1401,12 @@ td:last-child {
 }
 
 /* About */
+.founder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .founder-panel {
   display: grid;
   grid-template-columns: 118px minmax(0, 1fr);

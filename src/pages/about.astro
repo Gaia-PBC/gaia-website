@@ -61,24 +61,39 @@ const updates = [
     <section class="section" aria-labelledby="founder-heading">
       <div class="container split">
         <div class="section-head">
-          <span class="section-num">01 / Founder</span>
+          <span class="section-num">01 / Founders</span>
           <h2 id="founder-heading">Who is behind this.</h2>
         </div>
-        <div class="founder-panel">
-          <div class="founder-monogram" aria-hidden="true">L</div>
-          <div class="stack">
-            <div>
-              <h3>{site.founder}</h3>
-              <p class="founder-role">{site.founderTitle}</p>
+        <div class="founder-list">
+          <div class="founder-panel">
+            <div class="founder-monogram" aria-hidden="true">L</div>
+            <div class="stack">
+              <div>
+                <h3>{site.founder}</h3>
+                <p class="founder-role">{site.founderTitle}</p>
+              </div>
+              <p>
+                Leo founded Gaia Advanced Intelligence Alliance, PBC to research energy-efficient AI for
+                a better future and is building Riverflow, the company's research platform for many-agent
+                experiments.
+              </p>
+              <div class="actions">
+                <a class="btn btn-secondary" href={`mailto:${site.email}`}>{site.email}</a>
+                <a class="btn btn-secondary" href={site.github} rel="noopener">GitHub</a>
+              </div>
             </div>
-            <p>
-              Leo founded Gaia Advanced Intelligence Alliance, PBC to research energy-efficient AI for
-              a better future and is building Riverflow, the company's research platform for many-agent
-              experiments.
-            </p>
-            <div class="actions">
-              <a class="btn btn-secondary" href={`mailto:${site.email}`}>{site.email}</a>
-              <a class="btn btn-secondary" href={site.github} rel="noopener">GitHub</a>
+          </div>
+          <div class="founder-panel">
+            <div class="founder-monogram" aria-hidden="true">V</div>
+            <div class="stack">
+              <div>
+                <h3>{site.cofounder}</h3>
+                <p class="founder-role">{site.cofounderTitle}</p>
+              </div>
+              <p>
+                Vishnu is Technical co-founder, working across the research and engineering behind
+                Riverflow and the company's energy-efficient AI work.
+              </p>
             </div>
           </div>
         </div>
