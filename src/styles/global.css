@@ -361,6 +361,24 @@ strong {
   color: #fbf7ee;
 }
 
+.hero-title-tail {
+  display: block;
+  margin-top: 0.32em;
+  color: #8fe3cf;
+  font-size: 0.65em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.hero-title-arrow {
+  display: inline-block;
+  margin-right: 0.18em;
+  font-family: var(--sans);
+  font-weight: 400;
+  transform: translateY(-0.03em);
+}
+
 .hero-deck {
   max-width: 58ch;
   color: var(--ink-soft);
