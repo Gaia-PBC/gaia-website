@@ -1,9 +1,9 @@
 export const site = {
   legalName: 'Gaia Advanced Intelligence Alliance, PBC',
   shortName: 'Gaia PBC',
-  tagline: 'Energy-efficient AI for cyberdefense.',
+  tagline: 'Energy-efficient AI for a better future.',
   description:
-    'Gaia Advanced Intelligence Alliance, PBC is a research company developing energy-efficient AI for cyberdefense, with an emphasis on continual learning, few-shot learning, interpretability, and reliability.',
+    'Gaia Advanced Intelligence Alliance, PBC is a research company developing energy-efficient AI for a better future, with an emphasis on continual learning, few-shot learning, interpretability, and reliability.',
   email: 'leo@gaiapbc.com',
   founder: 'Leo',
   founderTitle: 'Founder',
