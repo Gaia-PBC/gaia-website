@@ -28,7 +28,21 @@ const traits = [
 <BaseLayout>
   <SiteHeader />
   <main id="main">
-    <section class="hero">
+    <section class="hero" data-hero-parallax>
+      <div class="hero-media" aria-hidden="true">
+        <img
+          class="hero-earth-img"
+          data-hero-parallax-image
+          src="/earth-view-2400.webp"
+          srcset="/earth-view-1200.webp 1200w, /earth-view-2400.webp 2400w"
+          sizes="100vw"
+          width="2400"
+          height="1350"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Research company · Public benefit corporation</p>
@@ -170,4 +184,42 @@ const traits = [
     </section>
   </main>
   <SiteFooter />
+  <script>
+    const hero = document.querySelector<HTMLElement>('[data-hero-parallax]');
+    const image = hero?.querySelector<HTMLElement>('[data-hero-parallax-image]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (hero && image) {
+      let frame = 0;
+
+      const update = () => {
+        frame = 0;
+        if (reduceMotion.matches) return;
+
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+        const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
+        const shift = progress * rect.height * 0.12;
+        image.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
+      };
+
+      const schedule = () => {
+        if (!frame) frame = window.requestAnimationFrame(update);
+      };
+
+      const reset = () => {
+        image.style.removeProperty('--parallax-y');
+        schedule();
+      };
+
+      update();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      reduceMotion.addEventListener?.('change', () => {
+        if (reduceMotion.matches) reset();
+        else schedule();
+      });
+    }
+  </script>
 </BaseLayout>
