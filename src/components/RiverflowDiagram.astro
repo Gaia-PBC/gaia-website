@@ -1,4 +1,4 @@
-<figure class="figure-card">
+<figure class="figure-card" data-flow-diagram>
   <div class="figure-head">
     <span>Figure 01</span>
     <span>Riverflow · working model</span>
@@ -11,23 +11,33 @@
         folds those logs into the view an operator reviews.
       </desc>
 
-      <rect class="flow-box flow-box-accent" x="70" y="18" width="220" height="54" rx="3" />
-      <text class="flow-title" x="180" y="42" text-anchor="middle">Flowchart</text>
-      <text class="flow-sub" x="180" y="59" text-anchor="middle">orchestration graph</text>
+      <g class="flow-node is-active" data-flow-node="0">
+        <rect class="flow-box" x="70" y="18" width="220" height="54" rx="3" />
+        <text class="flow-title" x="180" y="42" text-anchor="middle">Flowchart</text>
+        <text class="flow-sub" x="180" y="59" text-anchor="middle">orchestration graph</text>
+      </g>
 
-      <path class="flow-line" d="M180 72 V104" />
-      <path class="flow-line" d="M174 98 L180 104 L186 98" />
+      <g class="flow-connector" data-flow-connector="0">
+        <path class="flow-line flow-line-draw" pathLength="1" d="M180 72 V104" />
+        <path class="flow-line flow-arrow" d="M174 98 L180 104 L186 98" />
+      </g>
 
-      <rect class="flow-box" x="70" y="110" width="220" height="54" rx="3" />
-      <text class="flow-title" x="180" y="134" text-anchor="middle">Agent threads</text>
-      <text class="flow-sub" x="180" y="151" text-anchor="middle">one durable log per thread</text>
+      <g class="flow-node" data-flow-node="1">
+        <rect class="flow-box" x="70" y="110" width="220" height="54" rx="3" />
+        <text class="flow-title" x="180" y="134" text-anchor="middle">Agent threads</text>
+        <text class="flow-sub" x="180" y="151" text-anchor="middle">one durable log per thread</text>
+      </g>
 
-      <path class="flow-line" d="M180 164 V196" />
-      <path class="flow-line" d="M174 190 L180 196 L186 190" />
+      <g class="flow-connector" data-flow-connector="1">
+        <path class="flow-line flow-line-draw" pathLength="1" d="M180 164 V196" />
+        <path class="flow-line flow-arrow" d="M174 190 L180 196 L186 190" />
+      </g>
 
-      <rect class="flow-box" x="70" y="202" width="220" height="54" rx="3" />
-      <text class="flow-title" x="180" y="226" text-anchor="middle">Read model</text>
-      <text class="flow-sub" x="180" y="243" text-anchor="middle">operator console view</text>
+      <g class="flow-node" data-flow-node="2">
+        <rect class="flow-box" x="70" y="202" width="220" height="54" rx="3" />
+        <text class="flow-title" x="180" y="226" text-anchor="middle">Read model</text>
+        <text class="flow-sub" x="180" y="243" text-anchor="middle">operator console view</text>
+      </g>
 
       <text class="flow-foot" x="180" y="285" text-anchor="middle">runs stay reproducible and reviewable</text>
     </svg>

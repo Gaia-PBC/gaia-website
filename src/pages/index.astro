@@ -106,7 +106,7 @@ const traits = [
       </div>
     </section>
 
-    <section class="section" aria-labelledby="platform-heading">
+    <section class="section" data-platform-section aria-labelledby="platform-heading">
       <div class="container">
         <div class="section-head">
           <span class="section-num">02 / Platform</span>
@@ -120,19 +120,19 @@ const traits = [
               development.
             </p>
             <dl class="dl">
-              <div>
+              <div class="is-active" data-platform-step="0" aria-current="step">
                 <dt>Object</dt>
                 <dd>Riverflow — research infrastructure for many-agent experiments.</dd>
               </div>
-              <div>
+              <div data-platform-step="1">
                 <dt>Question</dt>
                 <dd>How do many-agent experiments stay reproducible and reviewable?</dd>
               </div>
-              <div>
+              <div data-platform-step="2">
                 <dt>Stage</dt>
                 <dd>Active development; demo in progress.</dd>
               </div>
-              <div>
+              <div data-platform-step="3">
                 <dt>Next</dt>
                 <dd>An airgapped local-LLM lab and the first public demo.</dd>
               </div>
@@ -223,6 +223,96 @@ const traits = [
         if (reduceMotion.matches) reset();
         else schedule();
       });
+    }
+
+    const platform = document.querySelector<HTMLElement>('[data-platform-section]');
+    const platformRows = Array.from(
+      platform?.querySelectorAll<HTMLElement>('[data-platform-step]') ?? [],
+    );
+    const diagram = platform?.querySelector<HTMLElement>('[data-flow-diagram]');
+    const flowNodes = Array.from(platform?.querySelectorAll<SVGElement>('[data-flow-node]') ?? []);
+    const flowConnectors = Array.from(
+      platform?.querySelectorAll<SVGElement>('[data-flow-connector]') ?? [],
+    );
+
+    if (platform && platformRows.length) {
+      diagram?.classList.add('is-scroll-animated');
+
+      let current = 0;
+      let target = 0;
+      let activeStep = -1;
+      let platformFrame = 0;
+
+      const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+      const smooth = (value: number) => value * value * (3 - 2 * value);
+
+      const computeTarget = () => {
+        const rect = platform.getBoundingClientRect();
+        const viewport = window.innerHeight;
+        const start = viewport * 0.8;
+        const end = viewport * 0.45;
+        const travel = rect.height + (start - end);
+        target = clamp01((start - rect.top) / travel);
+      };
+
+      const applyPlatform = (progress: number) => {
+        const lastStep = platformRows.length - 1;
+        const step = Math.min(lastStep, Math.floor(progress * platformRows.length));
+
+        if (step !== activeStep) {
+          activeStep = step;
+          platformRows.forEach((row, index) => {
+            row.classList.toggle('is-active', index === step);
+            row.classList.toggle('is-done', index < step);
+            if (index === step) row.setAttribute('aria-current', 'step');
+            else row.removeAttribute('aria-current');
+          });
+          flowNodes.forEach((node, index) => {
+            node.classList.toggle('is-active', index === step);
+            node.classList.toggle('is-done', index < step || step === lastStep);
+          });
+          diagram?.classList.toggle('is-complete', step === lastStep);
+        }
+
+        flowConnectors.forEach((connector, index) => {
+          const startAt = (index + 1) / platformRows.length;
+          const endAt = (index + 2) / platformRows.length;
+          const draw = smooth(clamp01((progress - startAt) / (endAt - startAt)));
+          connector.style.setProperty('--draw', draw.toFixed(3));
+          connector.classList.toggle('is-done', draw > 0.98);
+        });
+      };
+
+      const platformTick = () => {
+        platformFrame = 0;
+        const diff = target - current;
+
+        if (reduceMotion.matches) {
+          current = target;
+        } else if (Math.abs(diff) > 0.001) {
+          current += diff * 0.14;
+        } else {
+          current = target;
+        }
+
+        applyPlatform(current);
+
+        if (!reduceMotion.matches && Math.abs(target - current) > 0.001) {
+          platformFrame = window.requestAnimationFrame(platformTick);
+        }
+      };
+
+      const schedulePlatform = () => {
+        computeTarget();
+        if (!platformFrame) platformFrame = window.requestAnimationFrame(platformTick);
+      };
+
+      computeTarget();
+      current = target;
+      applyPlatform(current);
+      window.addEventListener('scroll', schedulePlatform, { passive: true });
+      window.addEventListener('resize', schedulePlatform);
+      reduceMotion.addEventListener?.('change', schedulePlatform);
     }
   </script>
 </BaseLayout>
