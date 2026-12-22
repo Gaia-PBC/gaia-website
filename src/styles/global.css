@@ -379,6 +379,41 @@ strong {
   transform: translateY(-0.03em);
 }
 
+.hero-quote {
+  max-width: 640px;
+  padding: 14px 0 14px 18px;
+  border-left: 2px solid #8fe3cf;
+}
+
+.hero-quote blockquote p {
+  color: #f2f5ef;
+  font-family: var(--serif);
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+
+.hero-quote figcaption {
+  margin-top: 8px;
+  color: #a9bcc2;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.025em;
+  line-height: 1.5;
+}
+
+.hero-quote figcaption a {
+  color: #8fe3cf;
+  text-decoration: none;
+}
+
+.hero-quote figcaption a:hover {
+  color: #fbf7ee;
+  text-decoration: underline;
+}
+
 .hero-deck {
   max-width: 58ch;
   color: var(--ink-soft);
@@ -609,45 +644,6 @@ strong {
 .section-intro {
   max-width: 62ch;
   color: var(--ink-soft);
-}
-
-/* Pull quote */
-.pull-quote {
-  max-width: 780px;
-  margin-bottom: 34px;
-  padding: clamp(20px, 3.5vw, 28px) clamp(22px, 4vw, 34px);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  background: var(--paper-2);
-}
-
-.pull-quote blockquote p {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1.22rem, 2vw, 1.55rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.pull-quote figcaption {
-  margin-top: 14px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.025em;
-  line-height: 1.55;
-}
-
-.pull-quote figcaption a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.pull-quote figcaption a:hover {
-  color: var(--accent-dark);
-  text-decoration: underline;
 }
 
 .split {
