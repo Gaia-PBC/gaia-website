@@ -31,7 +31,7 @@ Shared pieces:
 - `src/layouts/BaseLayout.astro` — page title, description, canonical URL, Open Graph tags
 - `src/components/` — header, footer, Riverflow diagram
 - `src/styles/global.css` — the complete design system, responsive rules, and print styles
-- `public/` — favicon, OG image, robots.txt, hero Earth background (`earth-crescent-*.webp`), and the generated `brief.pdf`
+- `public/` — favicon, OG image, robots.txt, hero Earth background (`earth-crescent-*.webp`), platform river background (`river-flowing-*.webp`, photo by Jon Flobrant on Unsplash), and the generated `brief.pdf`
 
 ## Before announcing the site
 

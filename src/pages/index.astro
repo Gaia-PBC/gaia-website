@@ -129,7 +129,22 @@ const traits = [
       </div>
     </section>
 
-    <section class="section" data-platform-section aria-labelledby="platform-heading">
+    <section class="section platform-section" data-platform-section aria-labelledby="platform-heading">
+      <div class="platform-bg" aria-hidden="true">
+        <!-- Background photo: Jon Flobrant on Unsplash -->
+        <img
+          class="platform-bg-img"
+          data-platform-parallax-image
+          src="/river-flowing-2000.webp"
+          srcset="/river-flowing-1000.webp 1000w, /river-flowing-2000.webp 2000w"
+          sizes="100vw"
+          width="2000"
+          height="1333"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div class="container">
         <div class="section-head">
           <span class="section-num">02 / Platform</span>
@@ -257,6 +272,7 @@ const traits = [
     const flowConnectors = Array.from(
       platform?.querySelectorAll<SVGElement>('[data-flow-connector]') ?? [],
     );
+    const platformImage = platform?.querySelector<HTMLElement>('[data-platform-parallax-image]');
 
     if (platform && platformRows.length) {
       diagram?.classList.add('is-scroll-animated');
@@ -265,12 +281,14 @@ const traits = [
       let target = 0;
       let activeStep = -1;
       let platformFrame = 0;
+      let platformHeight = 0;
 
       const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
       const smooth = (value: number) => value * value * (3 - 2 * value);
 
       const computeTarget = () => {
         const rect = platform.getBoundingClientRect();
+        platformHeight = rect.height;
         const viewport = window.innerHeight;
         const start = viewport * 0.8;
         const end = viewport * 0.45;
@@ -304,6 +322,18 @@ const traits = [
           connector.style.setProperty('--draw', draw.toFixed(3));
           connector.classList.toggle('is-done', draw > 0.98);
         });
+
+        if (platformImage) {
+          if (reduceMotion.matches) {
+            platformImage.style.removeProperty('--platform-parallax-y');
+            platformImage.style.removeProperty('--platform-parallax-scale');
+          } else {
+            const shift = (progress - 0.5) * platformHeight * 0.36;
+            const scale = 1.07 + progress * 0.06;
+            platformImage.style.setProperty('--platform-parallax-y', `${shift.toFixed(1)}px`);
+            platformImage.style.setProperty('--platform-parallax-scale', scale.toFixed(3));
+          }
+        }
       };
 
       const platformTick = () => {
