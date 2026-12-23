@@ -34,7 +34,11 @@ const published = [
 const updates = [
   {
     date: '2026-12-22',
-    text: 'Public website prepared: home, lab brief, Riverflow overview, and about.',
+    text: 'Added a blog for dated notes and progress updates.',
+  },
+  {
+    date: '2026-12-22',
+    text: 'Public website prepared: home, For Investors page, Riverflow overview, and about.',
   },
   {
     date: '2026-12-20',
@@ -94,6 +98,12 @@ const updates = [
                 Vishnu is Technical co-founder, working across the research and engineering behind
                 Riverflow and the company's energy-efficient AI work.
               </p>
+              <div class="actions">
+                <a class="btn btn-secondary" href={`mailto:${site.cofounderEmail}`}>
+                  {site.cofounderEmail}
+                </a>
+                <a class="btn btn-secondary" href={site.cofounderGithub} rel="noopener">GitHub</a>
+              </div>
             </div>
           </div>
         </div>
@@ -196,7 +206,7 @@ const updates = [
           </dl>
           <div class="actions">
             <a class="btn btn-primary" href={`mailto:${site.email}`}>Email the founder</a>
-            <a class="btn btn-secondary" href="/brief">Read the lab brief</a>
+            <a class="btn btn-secondary" href="/investors">For Investors</a>
           </div>
         </div>
       </div>

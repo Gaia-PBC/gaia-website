@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getCollection } from 'astro:content';
+import { formatPostDate, isoDate } from '../../lib/blog';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const description =
+  'Dated notes on the airgapped local-LLM lab, Riverflow, and what we are learning at Gaia PBC.';
+---
+
+<BaseLayout title="Blog" description={description}>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container hero-copy">
+        <p class="eyebrow">Blog</p>
+        <h1>Notes from the lab.</h1>
+        <p class="hero-deck">
+          Dated notes on the airgapped local-LLM lab, Riverflow, and what we are learning. We publish
+          what we can measure, and correct the record when we are wrong.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="posts-heading">
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">01 / Latest notes</span>
+          <h2 id="posts-heading">What we have written so far.</h2>
+          <p class="section-intro">
+            Every note is dated. Start with the latest, or read the <a href="/investors">For
+            Investors</a> brief for the one-page version.
+          </p>
+        </div>
+
+        {
+          posts.length ? (
+            <div class="post-list">
+              {posts.map((post) => (
+                <article class="post-row">
+                  <time class="post-date" datetime={isoDate(post.data.date)}>
+                    {formatPostDate(post.data.date)}
+                  </time>
+                  <div class="post-summary">
+                    <h3>
+                      <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                    </h3>
+                    <p>{post.data.description}</p>
+                  </div>
+                  <span class="post-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div class="card">
+              <p class="card-copy">No notes yet. The first one is being written.</p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

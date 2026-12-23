@@ -5,9 +5,10 @@ import { site } from '../config';
 interface Props {
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, ogType = 'website' } = Astro.props;
 const fullTitle = title ? `${title} — ${site.shortName}` : `${site.legalName} — ${site.tagline}`;
 const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
 const canonical = new URL(path, site.website).href;
@@ -24,7 +25,7 @@ const canonical = new URL(path, site.website).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f4f1ea" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.legalName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

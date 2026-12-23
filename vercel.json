@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/brief", "destination": "/investors", "permanent": true },
+    { "source": "/brief.pdf", "destination": "/investors.pdf", "permanent": true }
+  ]
 }

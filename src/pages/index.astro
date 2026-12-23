@@ -3,20 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import RiverflowDiagram from '../components/RiverflowDiagram.astro';
-import { site } from '../config';
+import { site, heroImage, currentRecord } from '../config';
 
 const traits = [
   {
     title: 'Energy efficiency',
-    copy: 'Reduce energy per task for a more sustainable future.',
+    copy: "Reduce energy per task, present metrics in a way that's meaningful to users.",
   },
   {
     title: 'Neural adaptability',
     copy: 'Modular, flexible and extensible networks, exploring concepts like few-shot and continuous learning.',
   },
   {
-    title: 'Performance under pressure',
-    copy: 'Constraint-driven problem solving across preconditions like time, token count, resource efficiency, and more.',
+    title: 'Constraint satisfaction',
+    copy: 'Constraint-driven problem-solving across parameters like time, token count, resource efficiency, and more.',
   },
   {
     title: 'Interpretability and reliability',
@@ -30,14 +30,15 @@ const traits = [
   <main id="main">
     <section class="hero" data-hero-parallax>
       <div class="hero-media" aria-hidden="true">
+        <!-- Background photo: Marc Zimmer on Unsplash -->
         <img
-          class="hero-earth-img"
+          class="hero-bg-img"
           data-hero-parallax-image
-          src="/earth-crescent-2400.webp"
-          srcset="/earth-crescent-1200.webp 1200w, /earth-crescent-2400.webp 2400w"
+          src={heroImage.src}
+          srcset={heroImage.srcset}
           sizes="100vw"
-          width="2400"
-          height="1600"
+          width={heroImage.width}
+          height={heroImage.height}
           alt=""
           fetchpriority="high"
           decoding="async"
@@ -47,7 +48,7 @@ const traits = [
         <div class="hero-copy">
           <p class="eyebrow">Research company · Public benefit corporation</p>
           <h1 class="hero-title">
-            Energy-efficient AI
+            <span class="hero-title-lead">Energy-efficient AI</span>
             <span class="hero-title-tail">
               <span class="hero-title-arrow" aria-hidden="true">→</span> for a better future.
             </span>
@@ -77,7 +78,7 @@ const traits = [
           </p>
           <div class="actions">
             <a class="btn btn-primary" href={`mailto:${site.email}`}>Email the founder</a>
-            <a class="btn btn-secondary" href="/brief">Read the lab brief</a>
+            <a class="btn btn-secondary" href="/investors">For Investors</a>
           </div>
           <p class="status-line">
             <span class="status-dot" aria-hidden="true"></span>
@@ -88,28 +89,20 @@ const traits = [
         <aside class="record-note" aria-label="Current record">
           <span class="record-note-label">Current record</span>
           <dl class="meta-list">
-            <div>
-              <dt>Stage</dt>
-              <dd>Pre-demo</dd>
-            </div>
-            <div>
-              <dt>Funding</dt>
-              <dd>Self-funded</dd>
-            </div>
-            <div>
-              <dt>Next</dt>
-              <dd>Airgapped local-LLM lab</dd>
-            </div>
-            <div>
-              <dt>Updated</dt>
-              <dd>{site.updatedDisplay}</dd>
-            </div>
+            {
+              currentRecord.map((item) => (
+                <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))
+            }
           </dl>
         </aside>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="tracks-heading">
+    <section class="section principles-section" aria-labelledby="tracks-heading">
       <div class="container">
         <div class="section-head">
           <span class="section-num">01 / Research tracks</span>
@@ -129,7 +122,33 @@ const traits = [
       </div>
     </section>
 
-    <section class="section platform-section" data-platform-section aria-labelledby="platform-heading">
+    <section class="section rvdb-section" aria-labelledby="rvdb-heading">
+      <div class="section-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="7" ry="3" />
+          <path d="M5 5v7c0 1.66 3.13 3 7 3s7-1.34 7-3V5" />
+          <path d="M5 12v7c0 1.66 3.13 3 7 3s7-1.34 7-3v-7" />
+          <path d="M9 10.2c1.6.9 4.4.9 6 0" />
+          <path d="M9 17.2c1.6.9 4.4.9 6 0" />
+        </svg>
+      </div>
+      <div class="container split">
+        <div class="section-head">
+          <span class="section-num">02 / Database</span>
+          <h2 id="rvdb-heading">Recursive Vector Database.</h2>
+        </div>
+        <div class="requirement">
+          <p>
+            We're building a comprehensive graph-vector database structured to return relevant
+            flowcharts, text, programs, and even models for a particular task.
+          </p>
+          <p>Colonies of models can grow and/or operate off of the graph-vector database.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="platform-wrap">
+      <section class="section platform-section" data-platform-section aria-labelledby="platform-heading">
       <div class="platform-bg" aria-hidden="true">
         <!-- Background photo: Jon Flobrant on Unsplash -->
         <img
@@ -147,15 +166,16 @@ const traits = [
       </div>
       <div class="container">
         <div class="section-head">
-          <span class="section-num">02 / Platform</span>
+          <span class="section-num">03 / Platform</span>
           <h2 id="platform-heading">We are building Riverflow.</h2>
         </div>
         <div class="two-col">
           <div class="stack">
             <p class="lede">
-              We are building <strong>Riverflow</strong>, a research platform for orchestrating large
-              numbers of agents while keeping experiments reproducible and reviewable. It is in active
-              development.
+              We're building <strong>Riverflow</strong>, a platform for our products that's designed
+              primarily with our internal research use case in mind. It lets users execute agentic
+              workflows via flowcharts, resolve alerts/diagnostics for operational ease, and extend
+              the platform as needed.
             </p>
             <dl class="dl">
               <div class="is-active" data-platform-step="0" aria-current="step">
@@ -180,25 +200,15 @@ const traits = [
           <RiverflowDiagram />
         </div>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="requirement-heading">
-      <div class="container split">
-        <div class="section-head">
-          <span class="section-num">03 / Current requirement</span>
-          <h2 id="requirement-heading">Airgapped-LLM lab.</h2>
-          <a class="text-link" href="/brief">Read the lab brief →</a>
-        </div>
-        <div class="requirement">
-          <p>
-            Sensitive research data should not be sent to cloud APIs. We are seeking aligned
-            funders, grants, and equipment partners for an isolated local-LLM research environment—not
-            a general round.
-          </p>
-          <p class="small-note">A costed equipment plan is available on request.</p>
-        </div>
+      </section>
+      <div class="platform-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
+          <path d="M3 12.5c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
+          <path d="M3 18c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
+        </svg>
       </div>
-    </section>
+    </div>
 
     <section class="section" aria-labelledby="record-heading">
       <div class="container split">
@@ -224,10 +234,10 @@ const traits = [
   <SiteFooter />
   <script>
     const hero = document.querySelector<HTMLElement>('[data-hero-parallax]');
-    const image = hero?.querySelector<HTMLElement>('[data-hero-parallax-image]');
+    const heroImageElement = hero?.querySelector<HTMLElement>('[data-hero-parallax-image]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (hero && image) {
+    if (hero && heroImageElement) {
       let frame = 0;
 
       const update = () => {
@@ -240,8 +250,8 @@ const traits = [
         const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
         const shift = progress * rect.height * 0.36;
         const scale = 1.07 + progress * 0.19;
-        image.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
-        image.style.setProperty('--parallax-scale', scale.toFixed(3));
+        heroImageElement.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
+        heroImageElement.style.setProperty('--parallax-scale', scale.toFixed(3));
       };
 
       const schedule = () => {
@@ -249,8 +259,8 @@ const traits = [
       };
 
       const reset = () => {
-        image.style.removeProperty('--parallax-y');
-        image.style.removeProperty('--parallax-scale');
+        heroImageElement.style.removeProperty('--parallax-y');
+        heroImageElement.style.removeProperty('--parallax-scale');
         schedule();
       };
 

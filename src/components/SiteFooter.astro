@@ -17,7 +17,8 @@ const year = 2026;
         <ul class="footer-list">
           <li><a href="/">Home</a></li>
           <li><a href="/riverflow">Riverflow</a></li>
-          <li><a href="/brief">Lab brief</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/investors">For Investors</a></li>
           <li><a href="/about">About</a></li>
         </ul>
       </div>
@@ -26,6 +27,8 @@ const year = 2026;
         <ul class="footer-list">
           <li>{site.founder}, {site.founderTitle}</li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.cofounder}, {site.cofounderTitle}</li>
+          <li><a href={`mailto:${site.cofounderEmail}`}>{site.cofounderEmail}</a></li>
           <li><a href={site.github} rel="noopener">GitHub</a></li>
           {site.founderLinkedin && <li><a href={site.founderLinkedin} rel="noopener">Founder LinkedIn</a></li>}
           {site.companyLinkedin && <li><a href={site.companyLinkedin} rel="noopener">Company LinkedIn</a></li>}
