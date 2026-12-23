@@ -7,6 +7,45 @@ import { site } from '../config';
 const description =
   'Gaia Advanced Intelligence Alliance, PBC is a public benefit corporation researching energy-efficient AI for a better future.';
 
+const principles = [
+  {
+    title: 'Invest in ourselves and each other',
+    copy: "We think of each other as a priority — we put time, attention, and resources into our own growth and each other's. We share what we learn, are transparent with one another, are willing to ask for help and offer help, and treat mutual development as part of the work.",
+  },
+  {
+    title: 'Rational empathy',
+    copy: 'We start by understanding our own constraints and the needs of others, and operate moving forward from a place of wisdom and knowledge, understanding the situation before offering help. Empathy informs the intention; it does not replace proper discrimination!',
+  },
+  {
+    title: 'Sustainable, long-term choices',
+    copy: 'We choose what we can keep doing to support the larger community and world at scale. Maintaining our systems, taking care of ourselves, supporting our health, wealth, and credibility in the long-term to avoid the pitfalls of an excessively short-term vision is a key principle.',
+  },
+  {
+    title: 'Stability',
+    copy: "Building a solid foundation of success to operate off of, and creating an environment that's safe but thriving with competition, moral ambition, and a healthy dose of idealism/creativity.",
+  },
+  {
+    title: 'Dedication to hard work',
+    copy: "When the mission demands it, we're willing to work through difficult, unglamorous work and complete it. We value consistency, effort, and persistence — not constant urgency, paranoia, crises, or performative busyness.",
+  },
+  {
+    title: 'Intelligent choices and compromises',
+    copy: 'We analyze trade-offs deliberately and name what we are giving up and getting. We prefer a clear, reasoned compromise to pretending every option is free or perfect, and we revisit decisions when the facts change.',
+  },
+  {
+    title: 'Know where we are. Know where we need to go.',
+    copy: 'Understand the current situation, and understand the "North star" or where our goals are leading us. It should be clear what our current limitations and roadblocks are, so we can pave a path to where we need to go or reevaluate our path.',
+  },
+  {
+    title: 'Take good care of what we have',
+    copy: 'We value, maintain, and steward our tools, resources, relationships, money, trust and environment before reaching for replacements. Repair or recycle over discarding technology or resources, and try to leave things stronger than when we found them.',
+  },
+  {
+    title: 'Transparency and giving back',
+    copy: "Valuing the community and public opinion on what we do, meaning we share what we learn readily, contribute to open source work and improving technology for all, and give back to those in need whenever possible.",
+  },
+];
+
 const commitments = [
   {
     title: 'Environmental sustainability',
@@ -32,6 +71,10 @@ const published = [
 ];
 
 const updates = [
+  {
+    date: '2026-12-22',
+    text: 'Added our nine principles to this page.',
+  },
   {
     date: '2026-12-22',
     text: 'Added a blog for dated notes and progress updates.',
@@ -110,10 +153,34 @@ const updates = [
       </div>
     </section>
 
+    <section class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02 / Principles</span>
+          <h2 id="principles-heading">Our principles.</h2>
+          <p class="section-intro">
+            Nine commitments guide how we choose what to build, how we treat each other, and how we
+            spend our time and resources. Each one states what we mean in practice.
+          </p>
+        </div>
+        <div class="principles-grid">
+          {
+            principles.map((principle, index) => (
+              <article class="principle">
+                <span class="trait-num">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.copy}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="benefit-heading">
       <div class="container">
         <div class="section-head">
-          <span class="section-num">02 / Public benefit</span>
+          <span class="section-num">03 / Public benefit</span>
           <h2 id="benefit-heading">What the PBC form commits us to consider.</h2>
           <p class="section-intro">
             As a public benefit corporation, the company is chartered to pursue its public benefit
@@ -141,7 +208,7 @@ const updates = [
     <section class="section" aria-labelledby="transparency-heading">
       <div class="container split">
         <div class="section-head">
-          <span class="section-num">03 / Transparency</span>
+          <span class="section-num">04 / Transparency</span>
           <h2 id="transparency-heading">What we publish, and how to ask.</h2>
         </div>
         <div class="stack-lg">
@@ -164,7 +231,7 @@ const updates = [
     <section class="section" aria-labelledby="updates-heading">
       <div class="container split">
         <div class="section-head">
-          <span class="section-num">04 / Updates</span>
+          <span class="section-num">05 / Updates</span>
           <h2 id="updates-heading">Dated progress, newest first.</h2>
         </div>
         <div class="updates">
@@ -183,7 +250,7 @@ const updates = [
     <section class="section" aria-labelledby="contact-heading">
       <div class="container split">
         <div class="section-head">
-          <span class="section-num">05 / Contact</span>
+          <span class="section-num">06 / Contact</span>
           <h2 id="contact-heading">How to reach the company.</h2>
         </div>
         <div class="card stack">

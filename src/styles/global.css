@@ -1617,6 +1617,38 @@ td:last-child {
   margin-top: 14px;
 }
 
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 22px;
+}
+
+.principle h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.principle p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.58;
+}
+
 .publish-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1998,6 +2030,10 @@ td:last-child {
     padding-left: 0;
   }
 
+  .principles-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .steps {
     grid-template-columns: 1fr;
   }
@@ -2055,6 +2091,7 @@ td:last-child {
   .check-list,
   .founder-panel,
   .commitment-grid,
+  .principles-grid,
   .publish-list,
   .brief-meta-grid {
     grid-template-columns: 1fr;
