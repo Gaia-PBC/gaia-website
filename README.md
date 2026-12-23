@@ -37,7 +37,7 @@ The old `/brief` and `/brief.pdf` URLs redirect permanently to `/investors` and
 
 Shared pieces:
 
-- `src/config.ts` — legal name, email, GitHub, stage, dates, navigation, optional LinkedIn URLs
+- `src/config.ts` — legal name, email, profile links, stage, dates, navigation, optional LinkedIn URLs
 - `src/layouts/BaseLayout.astro` — page title, description, canonical URL, Open Graph tags
 - `src/components/` — header, footer, Riverflow diagram
 - `src/content/blog/` — blog posts as Markdown; `src/content.config.ts` defines the collection
@@ -79,22 +79,16 @@ A few values in the proposal are not public yet. Fill these in when they exist:
 
 ## Deploy to Vercel
 
-The site is fully static and needs no Astro adapter.
-
-**Option A — Git integration (recommended):** push this repo to a GitHub remote (a mirror of the
-Forgejo remote is fine), then import it in Vercel with:
-
-- Framework preset: **Astro**
-- Install command: `bun install`
-- Build command: `bun run build`
-- Output directory: `dist`
-
-**Option B — Vercel CLI from this machine:**
+The site is fully static and needs no Astro adapter and no GitHub mirror. Deploy directly from
+this Forgejo checkout with the Vercel CLI:
 
 ```bash
 bunx vercel        # preview deployment
 bunx vercel --prod # production deployment
 ```
+
+If you ever set the project up manually, use the **Astro** framework preset with `bun install`,
+`bun run build`, and output directory `dist`.
 
 `vercel.json` enables `cleanUrls`, so `about.html` is served at `/about` and `investors.html` at
 `/investors`. It also redirects the old `/brief` and `/brief.pdf` URLs to `/investors` and
